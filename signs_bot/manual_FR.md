@@ -46,8 +46,8 @@ Les capteurs sont:
 
 - Bot Sensor: Envoie un signal lorsqu'un robot passe
 - Node Sensor: Envoie un signal lorsqu'il détecte un nœud (nouveau)
-- Crop Sensor: Envoie un signal lorsque, par exemple, le blé est complètement mûr
-- Bot Chest: Envoie un signal en fonction de l'état du coffre (vide, plein)
+- Crop Sensor (capteur de culture): Envoie un signal lorsque la croissance de la plante devant est terminée (prête à être récoltée)
+- Bot Chest (capteur de l'espace de stockage du robot): Envoie un signal en fonction de l'état du coffre (vide, plein)
 
 Les actionneurs sont:
 
@@ -293,13 +293,13 @@ Le résultat est un bol de soupe de légumes dans l'emplacement d'inventaire sé
 
 Les commandes sont également toutes décrites comme aide dans le nœud "Sign command". Tous les blocs ou panneaux qui sont définis sont pris de l'inventaire du bot. Tout bloc ou panneau retiré sera ajouté à l'inventaire du bot. `<slot>` est toujours la pile d'inventaire interne du bot (1..8).
 
-    move <steps>              - avancer d'un ou plusieurs pas
-    cond_move                 - aller jusqu'à l'obstacle ou le panneau le plus proche
-    turn_left                 - tourner à gauche
-    turn_right                - tourner à droite
-    turn_around               - faire demi-tour
-    backward                  - reculer d'un pas
-    turn_off                  - éteindre le robot / retour à la boîte
+    move <steps>              - avance d'un ou plusieurs pas
+    cond_move                 - va jusqu'à l'obstacle ou le panneau le plus proche
+    turn_left                 - tourne à gauche
+    turn_right                - tourne à droite
+    turn_around               - fait demi-tour
+    backward                  - recule d'un pas
+    turn_off                  - éteind-toi et retourne à la boîte
     pause <sec>               - attendre une ou plusieurs secondes
     move_up                   - monter (maximum 2 fois)
     move_down                 - descendre
@@ -312,18 +312,18 @@ Les commandes sont également toutes décrites comme aide dans le nœud "Sign co
     place_right <slot> <lvl>  - placer le bloc à droite du bot
     place_below <slot>        - soulever le robot et mettre le bloc sous le robot
     place_above <slot>        - placer le bloc au-dessus du robot
-    dig_front <slot> <lvl>    - enlever le bloc devant le robot
-    dig_left <slot> <lvl>     - enlever le bloc à gauche
-    dig_right <slot> <lvl>    - enlever le bloc à droite
-    dig_below <slot>          - enlever le bloc sous le robot
-    dig_above <slot>          - enlever le bloc au-dessus du robot
-    rotate_item <lvl> <steps> - faire tourner un bloc devant le robot
-    set_param2 <lvl> <param2> - définir param2 du bloc devant le robot
-    place_sign <slot>         - placer un panneau
-    place_sign_behind <slot>  - placer un panneau derrière le bot
-    dig_sign <slot>           - enlever le panneau
-    trash_sign <slot>         - Enlever le panneau, effacer les données et ajouter à l'inventaire d'objets
-    stop                      - Le bot s'arrête jusqu'à ce que le bouclier soit retiré
+    dig_front <slot> <lvl>    - enlève le bloc devant
+    dig_left <slot> <lvl>     - enlève le bloc à gauche
+    dig_right <slot> <lvl>    - enlève le bloc à droite
+    dig_below <slot>          - enlève le bloc en dessous
+    dig_above <slot>          - enlève le bloc au-dessus
+    rotate_item <lvl> <steps> - fais tourner un bloc devant le robot
+    set_param2 <lvl> <param2> - définis le param2 du bloc devant le robot
+    place_sign <slot>         - place le panneau du <slot>
+    place_sign_behind <slot>  - place le panneau du <slot> derrière le bot
+    dig_sign <slot>           - enlève le panneau
+    trash_sign <slot>         - Enlève le panneau, efface les données et ajoute à l'inventaire d'objets
+    stop                      - Le bot s'arrête jusqu'à ce que le panneau soit retiré
     pickup_items <slot>       - ramasser des objets (dans un champ de 3x3)
     drop_items <num> <slot>   - déposer des objets
     harvest                   - récolter un champ de 3x3 (agriculture)
@@ -331,7 +331,7 @@ Les commandes sont également toutes décrites comme aide dans le nœud "Sign co
     sow_seed <slot>           - semer/planter un champ de 3x3
     plant_sapling <slot>      - planter un jeune plant devant le robot
     pattern                   - sauvegarder les propriétés des blocs derrière le panneau (cube de 3x3x3) comme modèle
-    copy <size>               - faire une copie de 3x3x3 du modèle stocké
+    copy <size> (<lvl>)       - fait une copie du modèle, taille: de 3x1 à 5x3, niveau (lvl) optionnel: de 0 (défaut) à 2.
     punch_cart                - pousser un wagonnet
     add_compost <slot>        - Mettre 2 feuilles dans le tonneau à compost
     take_compost <slot>       - Prendre un article de compost du tonneau
