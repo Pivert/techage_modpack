@@ -15,7 +15,7 @@
 local S = techage.S
 
 minetest.register_craftitem("techage:meridium_ingot", {
-	description = S"Meridium Ingot",
+	description = "Meridium Ingot",
 	inventory_image = "techage_meridium_ingot.png",
 })
 
