@@ -21,7 +21,7 @@ signs_bot.version = 1.15
 signs_bot.CLIP = minetest.features.use_texture_alpha_string_modes and "clip" or true
 
 if minetest.global_exists("techage") and techage.version < 1.25 then
-	 error("[signs_bot] Signs Bot requires techage version 1.25 or newer!")
+	minetest.log("warning", "[signs_bot] techage < 1.25: move_platform disabled (requires techage 1.25)")
 end
 
 if tubelib2.version < 1.9 then
